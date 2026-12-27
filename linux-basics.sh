@@ -101,3 +101,73 @@ echo "Directory structure created:"
 #                  left into the command on the right
 #   sort           put the lines in order
 find project -type d | sort
+
+
+# ---------------------------------------------------------------
+# Practice section: some common file commands.
+# Everything below works only with example files inside "project".
+# Running the script again replaces these example files.
+# ---------------------------------------------------------------
+
+echo
+echo "--- touch: create an empty file ---"
+# If the file already exists, "touch" keeps its contents and only
+# updates the time it was last changed.
+touch project/docs/notes.txt
+echo "Created project/docs/notes.txt"
+
+echo
+echo "--- echo: write text into a file ---"
+# ">" sends the output into a file, REPLACING what was there.
+# ">>" adds to the end of the file instead. Take care not to mix them up.
+echo "Line 1: Linux basics" >  project/docs/notes.txt
+echo "Line 2: touch"        >> project/docs/notes.txt
+echo "Line 3: echo"         >> project/docs/notes.txt
+echo "Line 4: cat"          >> project/docs/notes.txt
+echo "Line 5: copy"         >> project/docs/notes.txt
+echo "Line 6: move"         >> project/docs/notes.txt
+echo "Added six lines to notes.txt"
+
+echo
+echo "--- cat: show a whole file ---"
+cat project/docs/notes.txt
+
+echo
+echo "--- cp: copy a file ---"
+# The first name is the original, the second is the new copy.
+# The original stays where it is.
+cp project/docs/notes.txt project/src/notes-copy.txt
+echo "Copied notes.txt to project/src/notes-copy.txt"
+
+echo
+echo "--- mv: move or rename a file ---"
+# Unlike "cp", the file no longer exists in its old place.
+# Here the file is moved AND given a new name.
+mv project/src/notes-copy.txt project/src/config/notes-backup.txt
+echo "Moved the copy to project/src/config/notes-backup.txt"
+
+echo
+echo "--- ln -s: create a symbolic link (a shortcut) ---"
+# The first path is what the link points to, the second is the link.
+# A relative target is read from the folder that holds the LINK,
+# not the folder you are in. ".." means "one folder up".
+#   -s   make a symbolic link
+#   -f   replace a link left over from an earlier run
+ln -sf ../docs/notes.txt project/logs/notes-link.txt
+# "ls -l" lists a file with details. The "->" shows where a link points.
+ls -l project/logs/notes-link.txt
+
+echo
+echo "--- cat: read a file through the link ---"
+# Opening the link shows the contents of the file it points to.
+cat project/logs/notes-link.txt
+
+echo
+echo "--- head: show the start of a file ---"
+# "-n 2" means "2 lines". Without it, head shows 10 lines.
+head -n 2 project/docs/notes.txt
+
+echo
+echo "--- tail: show the end of a file ---"
+# Without "-n", tail also shows 10 lines.
+tail -n 2 project/docs/notes.txt
